@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --primary: #2563eb;
@@ -21,6 +22,7 @@
             --text-light: #64748b;
             --border: #e2e8f0;
             --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
             --radius: 12px;
             --transition: all 0.3s ease;
         }
@@ -289,7 +291,7 @@
 
         .benefit-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow-lg);
         }
 
         .benefit-card.primary {
@@ -397,7 +399,7 @@
 
         .case-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow-lg);
         }
 
         .case-image {
@@ -524,6 +526,321 @@
             font-size: 0.9rem;
         }
 
+        /* NEW: Enhanced Button Styles with Pop-up Effects */
+        .btn-popup {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-popup::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-popup:hover::before {
+            left: 100%;
+        }
+
+        .btn-popup:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        /* NEW: Modal/Popup Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* NEW: Interactive Feature Cards */
+        .interactive-card {
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .interactive-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .interactive-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* NEW: Success Message */
+        .success-message {
+            background: var(--accent);
+            color: white;
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* NEW: Google Form Integration Styles */
+        .google-form-container {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .form-intro {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-intro h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .form-intro p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* NEW: Principal Focus Section */
+        .principal-section {
+            background: linear-gradient(135deg, #fef7ff 0%, #faf5ff 100%);
+            border-radius: var(--radius);
+            padding: 3rem;
+            margin: 3rem 0;
+            text-align: center;
+            border: 1px solid rgba(124, 58, 237, 0.1);
+        }
+
+        .principal-section h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .principal-section p {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* NEW: Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: "" ";
+ position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 4rem;
+            color: rgba(37, 99, 235, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info p {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        /* NEW: Resources Section */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .resource-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             .hero-content {
@@ -545,6 +862,14 @@
 
             .section-header h2 {
                 font-size: 2rem;
+            }
+
+            .principal-section {
+                padding: 2rem 1rem;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
             }
         }
 
@@ -582,7 +907,7 @@
                     <li><a href="#resources">Resources</a></li>
                 </ul>
             </nav>
-            <a href="#cta" class="cta-button">Get Started</a>
+            <button id="openPrincipalModal" class="cta-button btn-popup">For School Leaders</button>
         </div>
     </header>
 
@@ -593,7 +918,7 @@
                 <h1>Preparing Students for an <span>AI-Driven Future</span></h1>
                 <p>Discover how artificial intelligence can transform your school, enhance learning outcomes, and
                     prepare students for the careers of tomorrow.</p>
-                <a href="#benefits" class="cta-button">Learn More</a>
+                <button id="openModal" class="cta-button btn-popup">Learn More</button>
 
                 <div class="hero-stats">
                     <div class="stat">
@@ -627,6 +952,16 @@
         </div>
     </section>
 
+    <!-- Principal Focus Section -->
+    <section class="principal-section">
+        <div class="container">
+            <h2>Designed for School Principals and Administrators</h2>
+            <p>As educational leaders, you face unique challenges in preparing your institution for the future. Our AI
+                solutions are specifically designed to help you address these challenges effectively.</p>
+            <button id="openPrincipalForm" class="cta-button btn-popup">Get Principal Resources</button>
+        </div>
+    </section>
+
     <!-- Benefits Section -->
     <section id="benefits">
         <div class="container">
@@ -638,27 +973,27 @@
             </div>
 
             <div class="benefits-grid">
-                <div class="benefit-card primary fade-in">
+                <div class="benefit-card primary fade-in interactive-card">
                     <div class="benefit-icon">
-                        <i>🎯</i>
+                        <i class="fas fa-user-graduate"></i>
                     </div>
                     <h3>Personalized Learning Paths</h3>
                     <p>AI-powered systems adapt to each student's learning pace and style, providing customized content
                         and support to maximize their potential.</p>
                 </div>
 
-                <div class="benefit-card secondary fade-in">
+                <div class="benefit-card secondary fade-in interactive-card">
                     <div class="benefit-icon">
-                        <i>⏱️</i>
+                        <i class="fas fa-chalkboard-teacher"></i>
                     </div>
                     <h3>Teacher Empowerment</h3>
                     <p>Automate administrative tasks, generate lesson plans, and gain insights into student performance,
                         freeing up educators to focus on teaching.</p>
                 </div>
 
-                <div class="benefit-card accent fade-in">
+                <div class="benefit-card accent fade-in interactive-card">
                     <div class="benefit-icon">
-                        <i>📊</i>
+                        <i class="fas fa-chart-line"></i>
                     </div>
                     <h3>Data-Driven Decisions</h3>
                     <p>Leverage analytics to identify at-risk students, optimize curriculum, and measure the
@@ -726,9 +1061,9 @@
             </div>
 
             <div class="case-grid">
-                <div class="case-card fade-in">
+                <div class="case-card fade-in interactive-card">
                     <div class="case-image">
-                        <i>🏫</i>
+                        <i class="fas fa-school"></i>
                     </div>
                     <div class="case-content">
                         <h3>Lincoln High School</h3>
@@ -747,9 +1082,9 @@
                     </div>
                 </div>
 
-                <div class="case-card fade-in">
+                <div class="case-card fade-in interactive-card">
                     <div class="case-image">
-                        <i>🎓</i>
+                        <i class="fas fa-university"></i>
                     </div>
                     <div class="case-content">
                         <h3>Riverside District</h3>
@@ -768,9 +1103,9 @@
                     </div>
                 </div>
 
-                <div class="case-card fade-in">
+                <div class="case-card fade-in interactive-card">
                     <div class="case-image">
-                        <i>👩‍🏫</i>
+                        <i class="fas fa-chalkboard"></i>
                     </div>
                     <div class="case-content">
                         <h3>Maplewood Elementary</h3>
@@ -792,13 +1127,109 @@
         </div>
     </section>
 
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>What School Leaders Are Saying</h2>
+                <p>Hear from principals and administrators who have successfully implemented AI in their schools.</p>
+            </div>
+
+            <div class="testimonials">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-text">
+                        "Implementing AI tools at our school has transformed how we approach personalized learning. Our
+                        teachers now have more time to focus on instruction while our students receive tailored
+                        support."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MJ</div>
+                        <div class="author-info">
+                            <h4>Michael Johnson</h4>
+                            <p>Principal, Lincoln High School</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-text">
+                        "The data analytics provided by AI systems have helped us identify at-risk students months
+                        before traditional methods. This early intervention has significantly improved our retention
+                        rates."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SR</div>
+                        <div class="author-info">
+                            <h4>Sarah Rodriguez</h4>
+                            <p>Superintendent, Riverside District</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-text">
+                        "As a principal, my biggest concern was preparing our students for an uncertain future. AI
+                        education tools have given me confidence that we're providing the right skills for tomorrow's
+                        workforce."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">DW</div>
+                        <div class="author-info">
+                            <h4>David Wilson</h4>
+                            <p>Principal, Maplewood Elementary</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" style="background-color: #f8fafc;">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Resources for School Leaders</h2>
+                <p>Access our collection of resources specifically designed for principals and administrators.</p>
+            </div>
+
+            <div class="resources-grid">
+                <div class="resource-card fade-in interactive-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>AI Implementation Guide</h3>
+                    <p>Step-by-step guide to implementing AI in your school with minimal disruption.</p>
+                    <button class="cta-button btn-popup" style="margin-top: 1rem;">Download</button>
+                </div>
+
+                <div class="resource-card fade-in interactive-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>ROI Calculator</h3>
+                    <p>Calculate the potential return on investment for AI tools in your institution.</p>
+                    <button class="cta-button btn-popup" style="margin-top: 1rem;">Access Tool</button>
+                </div>
+
+                <div class="resource-card fade-in interactive-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Case Study Videos</h3>
+                    <p>Watch how other schools have successfully implemented AI solutions.</p>
+                    <button class="cta-button btn-popup" style="margin-top: 1rem;">Watch Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- CTA Section -->
     <section id="cta" class="cta-section">
         <div class="container">
             <h2 class="fade-in">Ready to Transform Your School with AI?</h2>
             <p class="fade-in">Join hundreds of forward-thinking principals who are already preparing their students for
                 an AI-driven future.</p>
-            <a href="#" class="cta-button light fade-in">Schedule a Consultation</a>
+            <button id="openCtaModal" class="cta-button light btn-popup fade-in">Schedule a Consultation</button>
         </div>
     </section>
 
@@ -817,7 +1248,7 @@
                         <li><a href="#benefits">Benefits of AI</a></li>
                         <li><a href="#implementation">Implementation Guide</a></li>
                         <li><a href="#case-studies">Case Studies</a></li>
-                        <li><a href="#">Research & Whitepapers</a></li>
+                        <li><a href="#resources">Resources</a></li>
                     </ul>
                 </div>
 
@@ -846,6 +1277,71 @@
             </div>
         </div>
     </footer>
+
+    <!-- Consultation Modal -->
+    <div class="modal-overlay" id="consultationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Schedule a Consultation</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="consultationForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="school">School/Institution</label>
+                    <input type="text" id="school" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="role">Your Role</label>
+                    <select id="role" class="form-control" required>
+                        <option value="">Select your role</option>
+                        <option value="principal">Principal</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="administrator">Administrator</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">How can we help you?</label>
+                    <textarea id="message" class="form-control" rows="4"></textarea>
+                </div>
+                <button type="submit" class="cta-button btn-popup" style="width: 100%;">Submit Request</button>
+            </form>
+            <div class="success-message" id="successMessage">
+                Thank you! We'll be in touch shortly to schedule your consultation.
+            </div>
+        </div>
+    </div>
+
+    <!-- Principal Resources Modal with Google Form -->
+    <div class="modal-overlay" id="principalModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Resources for School Principals</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="form-intro">
+                <p>Complete this brief form to access our exclusive principal resources, including implementation
+                    guides, case studies, and ROI calculators.</p>
+            </div>
+
+            <!-- Google Form Embed -->
+            <iframe class="google-form-container"
+                src="https://docs.google.com/forms/d/e/1FAIpQLScJVJ8_7wV3W5q7p0J7Q9X7y8Z6v9T8U4R3B2C1N0L5M6P7Q/viewform?embedded=true"
+                frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <p>Having trouble with the form? <a href="mailto:principals@edufuture.ai">Email us directly</a></p>
+            </div>
+        </div>
+    </div>
 
     <script>
         // Counter animation for statistics
@@ -897,6 +1393,84 @@
                     });
                 }
             });
+        });
+
+        // Modal functionality
+        const consultationModal = document.getElementById('consultationModal');
+        const principalModal = document.getElementById('principalModal');
+        const openModalBtn = document.getElementById('openModal');
+        const openPrincipalModalBtn = document.getElementById('openPrincipalModal');
+        const openPrincipalFormBtn = document.getElementById('openPrincipalForm');
+        const openCtaModalBtn = document.getElementById('openCtaModal');
+        const closeModalBtns = document.querySelectorAll('.close-modal');
+        const consultationForm = document.getElementById('consultationForm');
+        const successMessage = document.getElementById('successMessage');
+
+        // Open consultation modal
+        openModalBtn.addEventListener('click', () => {
+            consultationModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Open principal modal
+        openPrincipalModalBtn.addEventListener('click', () => {
+            principalModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Open principal form
+        openPrincipalFormBtn.addEventListener('click', () => {
+            principalModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Open CTA modal
+        openCtaModalBtn.addEventListener('click', () => {
+            consultationModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Close modals
+        closeModalBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                consultationModal.classList.remove('active');
+                principalModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Close modal when clicking outside
+        consultationModal.addEventListener('click', (e) => {
+            if (e.target === consultationModal) {
+                consultationModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        principalModal.addEventListener('click', (e) => {
+            if (e.target === principalModal) {
+                principalModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Form submission
+        consultationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // In a real application, you would send the form data to a server here
+            // For demo purposes, we'll just show a success message
+            consultationForm.style.display = 'none';
+            successMessage.classList.add('show');
+
+            // Reset form and close modal after 3 seconds
+            setTimeout(() => {
+                consultationForm.reset();
+                consultationForm.style.display = 'block';
+                successMessage.classList.remove('show');
+                consultationModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }, 3000);
         });
 
         // Initialize animations when page loads
